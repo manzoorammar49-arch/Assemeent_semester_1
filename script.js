@@ -669,3 +669,24 @@ function setUpCompareBox(box) {
     slider.addEventListener("input", moveSlider);
     moveSlider();
 }
+
+
+// REPORT A PROJECT (F20)
+// Only runs on project_details.html. This is a mock, so nothing is really sent.
+// When the report form is sent, hide the form and show the thank you message.
+var reportForm = document.getElementById("reportForm");
+
+if (reportForm) {
+    reportForm.addEventListener("submit", function(event) {
+        event.preventDefault();   // stop the page reloading
+        reportForm.classList.add("d-none");                                  // hide the form
+        document.getElementById("reportThanks").classList.remove("d-none");  // show "Thanks!"
+    });
+
+    // When the pop-up is closed, reset it so it is ready to use again
+    document.getElementById("reportModal").addEventListener("hidden.bs.modal", function() {
+        reportForm.reset();
+        reportForm.classList.remove("d-none");
+        document.getElementById("reportThanks").classList.add("d-none");
+    });
+}

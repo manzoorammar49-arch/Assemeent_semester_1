@@ -33,7 +33,7 @@ F18. Product and tradesperson recommendations
 
 F19. Accessibility and safety guidance ✅ 
 
-F20. Community moderation and reporting
+F20. Community moderation and reporting ✅ 
 
 F21. Personalised recommendations
 

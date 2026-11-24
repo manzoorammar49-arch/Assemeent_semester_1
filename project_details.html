@@ -54,8 +54,16 @@
     <!-- and the text, then link to it with ?project=yourname                -->
     <div class="container my-5" id="projectDetailsPage">
 
-        <!-- Back button -->
-        <a href="projects_page.html" class="btn btn-outline-success mb-4">&larr; Back to projects</a>
+        <!-- Back button (left) and Report button (right) -->
+        <!-- d-flex justify-content-between = pushes the two buttons to opposite sides -->
+        <div class="d-flex justify-content-between mb-4">
+            <a href="projects_page.html" class="btn btn-outline-success">&larr; Back to projects</a>
+
+            <!-- Report button (F20): data-bs-toggle="modal" opens the pop-up form below -->
+            <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#reportModal">
+                &#128110; Report
+            </button>
+        </div>
 
 
         <!-- ================= Project: Garden makeover ================= -->
@@ -734,6 +742,59 @@
 
     </div>
 
+
+    <!-- REPORT POP-UP FORM (F20) -->
+    <!-- A Bootstrap "modal" is a pop-up box. It stays hidden until the Report button is clicked. -->
+    <!-- This is a mock: the report is not really sent anywhere. -->
+    <div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportTitle" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <!-- Top of the pop-up: title and close (X) button -->
+                <div class="modal-header">
+                    <h5 class="modal-title" id="reportTitle">&#128110; Report this project</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <!-- The form -->
+                    <form id="reportForm">
+                        <div class="mb-3">
+                            <label for="reportReason" class="form-label">What's wrong?</label>
+                            <select id="reportReason" class="form-select" required>
+                                <option value="">Choose a reason...</option>
+                                <option>Spam</option>
+                                <option>Rude or offensive</option>
+                                <option>Unsafe DIY advice</option>
+                                <option>Wrong information</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="reportDetails" class="form-label">Tell us more</label>
+                            <textarea id="reportDetails" class="form-control" rows="3" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="reportEmail" class="form-label">Your email (optional)</label>
+                            <input type="email" id="reportEmail" class="form-control">
+                        </div>
+
+                        <button type="submit" class="btn btn-danger w-100">Send report</button>
+                    </form>
+
+                    <!-- Thank you message: hidden (d-none) until the form is sent -->
+                    <div id="reportThanks" class="alert alert-success mb-0 d-none">
+                        Thanks! Our moderators will check this within 24 hours.
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
 
 
     <footer class="footer mt-5">
