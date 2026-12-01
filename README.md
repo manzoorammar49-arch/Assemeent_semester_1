@@ -676,10 +676,11 @@ I used generative AI (Claude by Anthropic, used through Claude Code in VS Code) 
 - **Help write and debug code.** AI helped write and fix the HTML, CSS and JavaScript. It also found and helped fix the bug where the search code stopped login working.
 - **Explain things I didn't understand**, such as `localStorage`, reading the link with `URLSearchParams`, and Bootstrap's grid and pop-ups.
 - **Draft parts of this README**, including the MVP justification, testing summary, back end and database plan, risk assessment, image credits, references and reflections.
+- **Make my Gantt chart, run tests 86–89 (phone and Lighthouse) and fix mobile and accessibility issues.**
 
 **What I did myself:**
 - I chose the project idea, the design and the features.
-- I tested every feature in the browser, filled in my test table and took all the screenshots.
+- I tested my features in the browser, filled in my test table and took the screenshots for tests 1–85.
 - I checked the AI's code and text, and changed anything that was wrong or didn't fit my project.
 - I made all my Git commits.
 - I made the wireframes and site map in Figma.
