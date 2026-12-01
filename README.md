@@ -481,17 +481,38 @@ HomeHub (index.html)
 
 ## Reflections and Timeline Changes
 
-- What changed from the original plan:
-  - [Write here – e.g. I put all projects on one details page instead of one page each, and I did not get time for F16, F17, F18, F21 and F22.]
+### What went well
+- I got 17 features working, one more than the 16 needed, and they all link together so a user can go from the homepage to a project, comment on it, rate it and share their own tip.
+- Testing after every small change worked well for me. Fails like the logo being too big (tests 3–7) and the nav bar being jumbled (tests 8–12) showed me exactly what to fix next, and I kept going until each one passed.
+- Using Bootstrap saved me a lot of time. The grid, cards, hamburger menu and pop-ups all came ready made, so I could spend my time on the features instead.
 
-- Key challenges and how I resolved them:
-  - [Write here – e.g. the search script crashing on other pages and stopping login working; making the before-and-after slider work.]
+### What changed from my plan
+- At first I was going to make a separate page for every project. I changed it to one details page that shows the right project from the link (`?project=garden`). This was much easier to keep up to date, because I only had to change the layout once.
+- I added 3 more projects so every category had at least 2. With only 1 project in a category, the filter and category buttons didn't really show they were working.
+- I kept all my JavaScript in `script.js` (apart from `filter.js`) so everything is in one place and is easier for me to explain.
+- I didn't do F16, F17, F18, F21 and F22. Once I had 16 features, I decided it was better to spend my time on testing and the README than on more features.
+- Reporting (F20) was added later, on 24 Nov, after the main build, to take me past 16 features.
 
-- Timeline (from my Git history):
-  - Week 6 (5–8 Nov) = got the brief on Thursday, planning, MVP list, repo setup, logo.
-  - Week 7 (9–15 Nov) = navbar, search bar, contact and about pages, page layout, login and sign up pages.
-  - Week 8 (16–22 Nov) = filtering and sorting, homepage, categories, privacy policy, project details, cost breakdown, responsive navbar, share a tip, gallery, profile, comments, ratings and likes, before-and-after slider, safety guide.
-  - Week 9 (23–29 Nov) = reporting feature, testing, README, wireframes, site map and Gantt chart. Finished Sunday 29 Nov.
+### Challenges and how I solved them
+- **Search breaking other pages:** the search code ran on every page, but only the homepage has a search box. It crashed and stopped the rest of `script.js`, which meant login and sign up stopped working (tests 64 and 65 failed). I fixed it by only running the search code when the search box is on the page, and sign up and login then passed (test 77).
+- **Images not loading:** two project photos didn't show (test 60) because the file names in my code didn't match the real files. I fixed the names and they loaded (test 61).
+- **Keeping every page the same:** the navbar and footer are copied into every page, so any change (like the hamburger menu or the footer links) had to be made 12 times. In the future I would use a framework or templates so it only has to be written once.
+- **No real database:** everything is saved in `localStorage`, so comments, tips and votes only stay in one browser, and the password is not secure. I learned why a real site needs a back end, which is why I planned Express and PostgreSQL for next semester.
+
+### What I would do differently
+- Set up my test table with feature numbers from the start, so every feature has its tests and screenshots as I build it, not at the end.
+- Start the README earlier instead of leaving most of it to the last week.
+- Use my own photos, or free ones from sites like Unsplash, so I don't have to worry about copyright.
+
+### Use of AI
+- I used AI (Claude) to help me with code, debugging, the README and my Gantt chart. It helped me understand things like `localStorage` and reading the link with `URLSearchParams`, but I had to test everything myself and fix the things that didn't work.
+
+### Timeline (from my Git history)
+- Week 6 (5–8 Nov) = got the brief on Thursday, planning, MVP list, repo setup, logo.
+- Week 7 (9–15 Nov) = navbar, search bar, contact and about pages, page layout, login and sign up pages.
+- Week 8 (16–22 Nov) = filtering and sorting, homepage, categories, privacy policy, project details, cost breakdown, responsive navbar, share a tip, gallery, profile, comments, ratings and likes, before-and-after slider, safety guide.
+- Week 9 (23–29 Nov) = reporting feature, README, wireframes and site map.
+- Week 10 (30 Nov – 2 Dec) = test table and screenshots, back end plan, references, image credits, Gantt chart, then hand in on Wed 2 Dec.
 
 
 ## References (APA 7th edition)
