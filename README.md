@@ -33,6 +33,26 @@ HomeHub is a website where people share DIY home improvement projects, tips and 
 **Total: 17 of 22 features completed.**
 
 
+## MVP selection and justification
+
+The PRD lets each student choose their own MVP from F01–F22. I chose features that join up into **one user journey** (find a project → read it → take part → share), rather than separate pages:
+
+| Journey step | Features | Why they belong together |
+|---|---|---|
+| **Find** a project | F01, F02, F03, F04, F07 | Several ways in: the homepage, categories, keyword search, filters/sorting and photos. |
+| **Read** a project | F05, F14, F15, F19 | One details page holds the guide, before/after slider, cost table and safety box, so the important information is in one place. |
+| **Take part** | F09, F10, F11, F12, F20 | An account and profile, then comments, ratings, likes, helpful votes and reporting on the same page. |
+| **Share** | F06 | Members post their own tips, which then show on the homepage and their profile. |
+| **Trust and support** | F08, F13 | Works on phones, and people can find out about HomeHub and contact it. |
+
+**Not selected:** F16 (bookmarks), F17 (Q&A), F18 (tradesperson recommendations), F21 (personalised recommendations) and F22 (AI search/tagging).
+- F17 overlaps with comments (F11), and F18 needs verified tradespeople, which the PRD warns against faking ("no unverified endorsements").
+- F21 and F22 need much more sample user data to be meaningful.
+- With 17 features done, the time went into testing and documentation instead (see the Gantt chart).
+
+**Change from the first plan:** reporting (F20) was added after the main build (24 Nov) to go beyond the 16-feature threshold.
+
+
 ## Choice of tech stack
 
 - **Frontend:** HTML, CSS and plain (vanilla) JavaScript.
@@ -98,6 +118,61 @@ You can also just double-click `index.html`, but a local server is better.
 **To try the logged-in features:** go to Sign up, create an account, and you will be taken to your profile.
 
 
+## Testing
+
+I tested every change by hand in the browser and recorded each test, with screenshots as evidence:
+- `Techstack_testing.xlsx`: my full test table. It has **76 tests: 53 pass, 22 fail and 1 not marked**.
+- `Techstack_assement_test_table.docx`: the same tests with **51 screenshots**.
+
+Each test has a number, subject, description, expectation, result, pass/fail and comments. When a test failed, I wrote down what I would change, fixed it and ran the test again until it passed. Examples:
+- Logo: tests 3–7.
+- Nav bar: tests 8–12.
+- Contact banner: tests 17–20.
+- Footer: tests 49–51.
+- Contact form success message: tests 52–54.
+
+### Tests by feature
+
+| Feature / area | Tests | Outcome |
+|---|---|---|
+| Page layout, logo and nav bar | 1, 3–12 | ✅ Pass after fixes (logo passed at 7, nav bar at 12) |
+| F03 Keyword search | 2, 58, 59, 62 | ✅ Pass, including a no-match search showing "result not found" (59) |
+| F13 Contact page and form | 13–33, 52–54 | ✅ Pass after fixes |
+| F13 About page | 55–57 | ✅ Pass |
+| Links between pages | 34–37 | ✅ Pass |
+| Footer | 38–41, 49–51 | ✅ Pass after fixes |
+| Project cards and extra projects | 42–48, 60, 61, 63, 72 | ✅ Pass after fixes (images not loading at 60, fixed at 61) |
+| F09 Sign up / login | 64, 65 | ❌ Fail: the sign up page did not work |
+| F04 Filtering and sorting | 66 | ✅ Pass |
+| F01 Homepage | 67 | ✅ Pass |
+| F02 Category browsing | 68 | ✅ Pass |
+| Privacy policy | 69, 70 | ✅ Pass |
+| Same nav bar on login / sign up | 71 | ✅ Pass |
+| F05 Project details page | 73 and the F05 row after it | ✅ Pass |
+| F15 Cost and materials breakdown | F15 row | ✅ Pass |
+| F08 Responsive navigation | F08 row | ✅ Pass: the hamburger menu works in mobile view |
+
+### Error and edge cases
+
+As well as normal use, I tested what happens with wrong or missing input:
+- **Contact form:** the form does not send with an empty name (25), an empty email (26), an email without "@" (27) or an empty message (28). This uses the browser's built-in form validation (`required` and `type="email"`) (MDN Web Docs, n.d.-a).
+- **Search:** a random word that matches nothing shows "result not found" instead of a project (59).
+- **Images:** when 2 project images did not load (60), I fixed the file names and retested (61).
+
+
+## Known issues and limitations
+
+| Issue | Effect | Planned fix |
+|---|---|---|
+| No `<!DOCTYPE html>` or `<html lang="en">` | Browsers use "quirks mode", and screen readers cannot tell the page language (W3C, 2023) | Add both to the top of every page |
+| Data is only in `localStorage` | Comments, tips, votes and the account are only in one browser, and are lost if browser data is cleared | Back end and database (see below) |
+| Password stored as plain text | Not secure; demo only | Hash passwords on a server (OWASP Foundation, n.d.-b) |
+| One account per browser | Signing up again replaces the old account | `users` table in the database |
+| Ratings and likes start from example numbers | Votes are not shared between people | `ratings` and `likes` tables |
+| Bootstrap loads from a CDN | Pages need an internet connection to look right | Keep a local copy of Bootstrap |
+| Reports are not sent anywhere (F20) | The report form is a mock | `reports` table and a moderator page |
+
+
 ## Troubleshooting and common issues
 
 - **Login and other code stopped working on some pages**
@@ -143,6 +218,30 @@ Notes: I did not build a backend for this submission. Bookmarks, Q&A, tradespers
 - **Report:** clicks Report on a project, picks a reason and sends it → sees a thank you message.
 
 
+### Visual user journey
+
+```mermaid
+flowchart LR
+    A([Visitor opens Home]) --> B{How do they look?}
+    B -->|Search box| C[Search results F03]
+    B -->|Category button| D[Projects page F02]
+    B -->|Featured project| F
+    B -->|Gallery| G[Photo gallery F07]
+    D --> E[Filter and sort F04]
+    C --> F[Project details F05]
+    E --> F
+    G --> F
+    F --> H[Before/after F14<br>Cost table F15<br>Stay safe F19]
+    H --> I{Logged in?}
+    I -->|No| J[Sign up / Login F09]
+    J --> K[Profile F10]
+    K --> F
+    I -->|Yes| L[Comment F11<br>Rate, like, helpful F12<br>Report F20]
+    K --> M[Share a tip F06]
+    M --> A
+```
+
+
 ## Legal and ethical notes
 
 - **Copyright:** project photos are used for a student project only. In a real site, users would need to confirm they own the photos they upload.
@@ -154,16 +253,20 @@ Notes: I did not build a backend for this submission. Bookmarks, Q&A, tradespers
 
 ## Risk assessment
 
-- **Security risks:**
-  - Passwords are stored as plain text in `localStorage` – not acceptable for a real site. A real site needs hashed passwords and a secure backend.
-  - Only one account can be saved per browser.
-  - XSS from user text – reduced with `safeText()`, but a real site also needs server-side checks.
-- **Data risks:**
-  - `localStorage` is not shared between users or devices, so other people cannot see your comments or tips. A database is needed for a real community.
-  - Ratings and likes start from example numbers because there is no server to store everyone's votes.
-- **Safety risk:** people could follow a bad DIY tip and get hurt – reduced with the safety guide and the report feature.
+Likelihood and impact: Low / Medium / High.
 
-Mitigations: this project is clearly a demo/prototype, and the privacy policy explains how data is stored.
+| # | Risk | Likelihood | Impact | Mitigation | Status |
+|---|---|---|---|---|---|
+| R1 | Someone types HTML or script into a comment or tip (XSS) | Medium | High | All user text goes through `safeText()` before it is shown (OWASP Foundation, n.d.-a). | ✅ Done |
+| R2 | A bug on one page stops the rest of `script.js` running | Medium | High | Each feature only runs if its elements are on the page (e.g. the search fix, 19 Nov). | ✅ Done |
+| R3 | Users think the demo login is real and use a real password | Medium | High | Privacy Policy explains data stays in the browser. Future: hashed passwords on a server (OWASP Foundation, n.d.-b). | 🟡 Partly |
+| R4 | Someone follows unsafe DIY advice (gas, electrics, ladders) | Medium | High | Safety & Accessibility page, a "Stay safe" box on every project, and a "use a Gas Safe engineer / qualified electrician" warning (Gas Safe Register, n.d.; Health and Safety Executive, n.d.). | ✅ Done |
+| R5 | Harmful or spam content is posted | Medium | Medium | Report button and form on every project (F20). Future: moderator queue. | 🟡 Mock |
+| R6 | Data is lost when browser data is cleared | High | Medium | Clearly a prototype. Future: PostgreSQL database. | 🟡 Accepted for SA1 |
+| R7 | Copyright on photos | Medium | Medium | Image credits section below. Future: uploaders confirm they own their photos. | 🟡 Partly |
+| R8 | Site unusable on phones or for disabled users | Medium | High | Bootstrap responsive grid, alt text, form labels, labelled menu button (W3C, 2023). | ✅ Done |
+| R9 | Losing work or breaking the site while adding features | Medium | High | Git commits for every feature, pushed to GitHub, plus `original_backup/` copies (Chacon & Straub, 2014). | ✅ Done |
+| R10 | Running out of time before the deadline | Medium | High | Gantt chart, features built in order of importance, documentation in the final week. | ✅ Done |
 
 
 ## Real-world use-cases
@@ -184,7 +287,7 @@ Mitigations: this project is clearly a demo/prototype, and the privacy policy ex
 
 ## Scaling / next steps to make it production-ready
 
-1. Add a backend API (e.g. Node/Express) with a real database (e.g. PostgreSQL or MongoDB) so all users share comments, tips and votes.
+1. Add a backend API (e.g. Node/Express) with a PostgreSQL database (see the comparison above) so all users share comments, tips and votes.
 2. Secure login with hashed passwords and sessions, and allow more than one account.
 3. Let users upload their own project photos, stored in cloud storage.
 4. Finish the remaining features: bookmarks (F16), questions and answers (F17), product and tradesperson recommendations (F18), personalised recommendations (F21) and AI search/tagging (F22).
@@ -213,7 +316,64 @@ Mitigations: this project is clearly a demo/prototype, and the privacy policy ex
 | **Libraries** | npm – huge | pip – good | Heavy, enterprise |
 | **For this project** | ✅ Best choice | OK | ❌ Overkill |
 
-**Decision:** Node/Express, because the frontend is already JavaScript so I would not need to switch languages.
+**Decision:** Node.js with Express (OpenJS Foundation, n.d.-a; OpenJS Foundation, n.d.-b), because the frontend is already JavaScript, so I would not need to switch languages, and the same code (for example the `allProjects` data) could move to the server. JavaScript is also the most used language in the Stack Overflow (2024) Developer Survey, so help and libraries are easy to find. Flask (Pallets, n.d.) would also work, but it adds a second language.
+
+### Planned database: comparison
+
+| Criterion | PostgreSQL | MySQL | MongoDB | SQLite |
+|---|---|---|---|---|
+| **Type** | Relational (SQL) | Relational (SQL) | Document (NoSQL) | Relational, single file |
+| **Fits HomeHub's linked data** (users → projects → comments → ratings) | ✅ Foreign keys keep links correct | ✅ | 🟡 Links must be managed in code | ✅ |
+| **Many users writing at once** | ✅ | ✅ | ✅ | ❌ One writer at a time (SQLite, n.d.) |
+| **Flexible extra data** (tags, materials lists) | ✅ `JSONB` columns | 🟡 `JSON` columns | ✅ | 🟡 |
+| **Free hosting options** | ✅ | ✅ | ✅ | Not for a live site |
+| **For this project** | ✅ **Chosen** | Good alternative | OK | Good for local testing only |
+
+**Decision:** PostgreSQL (PostgreSQL Global Development Group, n.d.). HomeHub's data is clearly related: a comment belongs to one project and one user, and a rating is one user's score for one project. A relational database with foreign keys stops "orphan" comments and duplicate votes. MongoDB (MongoDB, Inc., n.d.) is flexible, but those rules would have to be written by hand. SQLite is ideal for a quick local version (Post-MVP PM9), but it is not designed for many people writing at the same time (SQLite, n.d.).
+
+### Data model (how today's `localStorage` would become tables)
+
+| Now in `localStorage` | Future table | Main columns |
+|---|---|---|
+| `userName`, `userEmail`, `userPassword`, `userBio`, `memberSince` | `users` | id, name, email (unique), password_hash, bio, created_at |
+| `allProjects` (in `script.js`) and the HTML | `projects` | id, title, category, image_url, description, cost_total, needs_professional |
+| Cost tables (F15) | `materials` | id, project_id → projects, item, price |
+| `homehubPosts` (F06) | `tips` | id, user_id → users, type, category, title, text, created_at |
+| `homehubComments` (F11) | `comments` | id, project_id, user_id, text, created_at |
+| `myRatings`, `myLikes` (F12) | `ratings`, `likes` | project_id, user_id, stars / liked (one per user per project) |
+| `helpfulVotes` (F12) | `helpful_votes` | comment_id, user_id |
+| Report form (F20) | `reports` | id, project_id, reason, details, status (new / reviewed) |
+
+### Integration: how the frontend would talk to the backend
+
+The frontend stays as it is, but the `loadList()` / `saveList()` functions in `script.js` would be replaced by `fetch()` calls to a REST API that sends and receives JSON (MDN Web Docs, n.d.-c).
+
+| Method and URL | Used by | What it does |
+|---|---|---|
+| `POST /api/signup`, `POST /api/login`, `POST /api/logout` | F09 | Create an account (password hashed with bcrypt), start/end a session |
+| `GET /api/me`, `PUT /api/me` | F10 | Read and update the logged-in profile |
+| `GET /api/projects?category=&sort=&q=` | F02, F03, F04 | Search, filter and sort on the server |
+| `GET /api/projects/:id` | F05, F15 | One project with its materials |
+| `GET/POST /api/projects/:id/comments` | F11 | Read and add comments |
+| `PUT /api/projects/:id/rating`, `PUT /api/projects/:id/like` | F12 | Save a rating or like (one per user) |
+| `GET/POST /api/tips` | F06 | Read and share tips |
+| `POST /api/reports` | F20 | Send a report to the moderators |
+
+**Security when it goes live:**
+- Passwords stored only as bcrypt hashes, never plain text (OWASP Foundation, n.d.-b).
+- All user text checked on the server as well as escaped when shown, to stop XSS (OWASP Foundation, n.d.-a).
+- HTTPS only.
+- Users' personal data handled under UK GDPR, with a way to delete an account (Information Commissioner's Office, n.d.).
+
+### Deployment plan
+
+| Part | Option | Why |
+|---|---|---|
+| Frontend (HTML, CSS, JS) | GitHub Pages or Netlify | Free static hosting straight from the GitHub repo |
+| Backend (Express API) | Render or Railway | Free/low-cost Node hosting that redeploys on every `git push` |
+| Database | Managed PostgreSQL (e.g. Neon or Supabase) | Backups and updates are handled for you |
+| Photos | Cloud storage (e.g. Cloudinary or Amazon S3) | Keeps large files out of the database |
+| Secrets | Environment variables | Database passwords never go into Git |
 
 
 ## Site Map (Text Layout)
@@ -324,18 +484,55 @@ HomeHub (index.html)
   - Week 9 (23–29 Nov) = reporting feature, testing, README, wireframes, site map and Gantt chart. Finished Sunday 29 Nov.
 
 
-## References (APA style)
+## References (APA 7th edition)
 
-1. Mozilla Developer Network. (2024). *JavaScript guide*. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide
-2. Mozilla Developer Network. (2024). *Introduction to the DOM*. https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model
-3. Mozilla Developer Network. (2024). *Window: localStorage property*. https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
-4. Mozilla Developer Network. (2024). *URLSearchParams*. https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
-5. Bootstrap Team. (2024). *Bootstrap 5.3 documentation*. https://getbootstrap.com/docs/5.3/
-6. Python Software Foundation. (2024). *http.server — HTTP servers*. https://docs.python.org/3/library/http.server.html
-7. OWASP. (2024). *Cross site scripting (XSS)*. https://owasp.org/www-community/attacks/xss/
-8. Health and Safety Executive. (2024). *Health and safety at home and DIY*. https://www.hse.gov.uk/
-9. Chacon, S., & Straub, B. (2014). *Pro Git* (2nd ed.). Apress. https://git-scm.com/book/en/v2
-10. Stack Overflow. (2024). *Stack Overflow*. https://stackoverflow.com/
+Anthropic. (2026). *Claude* (Opus 5.5) [Large language model]. https://claude.ai/
+
+Bootstrap Team. (n.d.). *Bootstrap 5.3 documentation*. Retrieved December 1, 2026, from https://getbootstrap.com/docs/5.3/getting-started/introduction/
+
+Chacon, S., & Straub, B. (2014). *Pro Git* (2nd ed.). Apress. https://git-scm.com/book/en/v2
+
+Gas Safe Register. (n.d.). *Gas Safe Register*. Retrieved December 1, 2026, from https://www.gassaferegister.co.uk/
+
+Health and Safety Executive. (n.d.). *Working at height*. Retrieved December 1, 2026, from https://www.hse.gov.uk/work-at-height/
+
+Information Commissioner's Office. (n.d.). *UK GDPR guidance and resources*. Retrieved December 1, 2026, from https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/
+
+Instructables. (n.d.). *Instructables*. Retrieved December 1, 2026, from https://www.instructables.com/
+
+MDN Web Docs. (n.d.-a). *Client-side form validation*. Mozilla. Retrieved December 1, 2026, from https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation
+
+MDN Web Docs. (n.d.-b). *Window: localStorage property*. Mozilla. Retrieved December 1, 2026, from https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
+
+MDN Web Docs. (n.d.-c). *Using the Fetch API*. Mozilla. Retrieved December 1, 2026, from https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+
+MDN Web Docs. (n.d.-d). *URLSearchParams*. Mozilla. Retrieved December 1, 2026, from https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
+
+MongoDB, Inc. (n.d.). *MongoDB documentation*. Retrieved December 1, 2026, from https://www.mongodb.com/docs/
+
+Nielsen, J. (1994). *10 usability heuristics for user interface design*. Nielsen Norman Group. https://www.nngroup.com/articles/ten-usability-heuristics/
+
+OpenJS Foundation. (n.d.-a). *Express*. Retrieved December 1, 2026, from https://expressjs.com/
+
+OpenJS Foundation. (n.d.-b). *About Node.js*. Retrieved December 1, 2026, from https://nodejs.org/en/about
+
+OWASP Foundation. (n.d.-a). *Cross site scripting prevention cheat sheet*. Retrieved December 1, 2026, from https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+
+OWASP Foundation. (n.d.-b). *Password storage cheat sheet*. Retrieved December 1, 2026, from https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+
+Pallets. (n.d.). *Flask documentation*. Retrieved December 1, 2026, from https://flask.palletsprojects.com/
+
+Pinterest. (n.d.). *Pinterest*. Retrieved December 1, 2026, from https://www.pinterest.com/
+
+PostgreSQL Global Development Group. (n.d.). *PostgreSQL documentation*. Retrieved December 1, 2026, from https://www.postgresql.org/docs/current/
+
+Python Software Foundation. (n.d.). *http.server — HTTP servers*. Retrieved December 1, 2026, from https://docs.python.org/3/library/http.server.html
+
+SQLite. (n.d.). *Appropriate uses for SQLite*. Retrieved December 1, 2026, from https://www.sqlite.org/whentouse.html
+
+Stack Overflow. (2024). *2024 developer survey*. https://survey.stackoverflow.co/2024/
+
+W3C. (2023). *Web content accessibility guidelines (WCAG) 2.2*. https://www.w3.org/TR/WCAG22/
 
 
 ## Simple Gantt / Project Timeline
@@ -404,6 +601,25 @@ Shows the before-and-after slider (F14), cost and materials table (F15), safety 
 - **HTML injection:** all user text (tips, comments) goes through `safeText()` before it is shown (`script.js`).
 - **Backups:** original files kept in `original_backup/` with restore instructions.
 - **User guidance:** Privacy Policy and Safety pages explain how data is stored and how to do DIY safely.
+
+
+## Image credits
+
+All photos are used as **mock content for a student prototype only**. Names in "Shared by" (e.g. Peter Parker, Miles Morales) are made up, and no real personal information is shown.
+
+| File | Used for | Source |
+|---|---|---|
+| `logo.jpg` | HomeHub logo | [Add source – e.g. made by me in Canva] |
+| `garden_makeover.jpg` | Garden makeover | [Add source URL] |
+| `drywall_shelves.jpg` | Dry wall Shelves | [Add source URL] |
+| `bedroom_painting.jpg` | Painting my bedroom | [Add source URL] |
+| `kitchen_renovation.jpg` | Kitchen Renovation | [Add source URL] |
+| `laminating_floor.jpg` | Laminated floor | [Add source URL] |
+| `vegetabe_garden.jpg` | Vegetable Garden | [Add source URL] |
+| `bathroom_renovation.jpg` | Bathroom Renovation | Designthusiasm (watermark on photo) – [add exact URL] |
+| `painting_fence.jpg` | Painting the Fence | [Add source URL] |
+| `building_ikea.jpg` | Building IKEA Shelves | [Add source URL] |
+| Before/after photos (F14) | Vegetable Garden slider | [Add source URL] |
 
 
 ## AI USE ACKNOWLEDGMENT
