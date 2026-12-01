@@ -121,8 +121,8 @@ You can also just double-click `index.html`, but a local server is better.
 ## Testing
 
 I tested every change by hand in the browser and recorded each test, with screenshots as evidence:
-- `Techstack_testing.xlsx`: my full test table. It has **87 tests: 64 pass and 23 fail**. Every fail was fixed and retested until it passed.
-- `Techstack_assement_test_table.docx`: the same tests with **62 screenshots**.
+- `Techstack_testing.xlsx`: my full test table. It has **89 tests: 65 pass and 24 fail**. Every fail was fixed and retested until it passed.
+- `Techstack_assement_test_table.docx`: the same tests with **64 screenshots**.
 
 Each test has a number, subject, description, expectation, result, pass/fail and comments. When a test failed, I wrote down what I would change, fixed it and ran the test again until it passed. Examples:
 - Logo: tests 3–7.
@@ -151,6 +151,7 @@ Each test has a number, subject, description, expectation, result, pass/fail and
 | F05 Project details page | 73, 74 | ✅ Pass |
 | F15 Cost and materials breakdown | 75 | ✅ Pass |
 | F08 Responsive navigation | 76, 86, 87 | ✅ Pass at 87: on a phone the hamburger did not show at first (86) because the pages had no viewport tag. I added it to all 12 pages and it works |
+| Accessibility (Lighthouse) | 88, 89 | ✅ Pass at 89: Chrome Lighthouse accessibility scores went from 87–95 (average 93) to **100 on all 12 pages** (Google, n.d.) |
 | F06 Share a tip | 78 | ✅ Pass, including the form not sending with an empty title |
 | F07 Photo gallery | 79 | ✅ Pass: viewer, next/previous and category buttons |
 | F10 User profile | 80 | ✅ Pass, including the "please log in" message when logged out |
@@ -174,7 +175,6 @@ As well as normal use, I tested what happens with wrong or missing input:
 
 | Issue | Effect | Planned fix |
 |---|---|---|
-| No `<!DOCTYPE html>` or `<html lang="en">` | Browsers use "quirks mode", and screen readers cannot tell the page language (W3C, 2023) | Add both to the top of every page |
 | Data is only in `localStorage` | Comments, tips, votes and the account are only in one browser, and are lost if browser data is cleared | Back end and database (see below) |
 | Password stored as plain text | Not secure; demo only | Hash passwords on a server (OWASP Foundation, n.d.-b) |
 | One account per browser | Signing up again replaces the old account | `users` table in the database |
@@ -258,7 +258,7 @@ flowchart LR
 - **Privacy:** user data is stored only in the user's own browser. There is a Privacy Policy page explaining this. This is a prototype – do not use real passwords.
 - **Safety:** DIY can be dangerous, so there is a Safety & Accessibility page (F19) with safety advice and reminders to use a qualified tradesperson for gas and electrical work.
 - **Moderation:** users can report a project (F20). In this demo nothing is actually sent; a real site would need moderators and a review process.
-- **Accessibility:** images have alt text, forms have labels, and Bootstrap keeps the layout usable on phones.
+- **Accessibility:** every page has `lang="en"`, a `<main>` area, headings in the right order, labels linked to their form boxes, alt text on images and a labelled menu button. All 12 pages score 100 in Chrome Lighthouse’s accessibility check (tests 88–89).
 
 
 ## Risk assessment
@@ -524,6 +524,8 @@ Bootstrap Team. (n.d.). *Bootstrap 5.3 documentation*. Retrieved December 1, 202
 Chacon, S., & Straub, B. (2014). *Pro Git* (2nd ed.). Apress. https://git-scm.com/book/en/v2
 
 Gas Safe Register. (n.d.). *Gas Safe Register*. Retrieved December 1, 2026, from https://www.gassaferegister.co.uk/
+
+Google. (n.d.). *Lighthouse accessibility scoring*. Chrome for Developers. Retrieved December 1, 2026, from https://developer.chrome.com/docs/lighthouse/accessibility/scoring
 
 Health and Safety Executive. (n.d.). *Working at height*. Retrieved December 1, 2026, from https://www.hse.gov.uk/work-at-height/
 

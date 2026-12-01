@@ -260,7 +260,7 @@ function postCard(post) {
                    '<div class="card-body">' +
                        '<span class="badge ' + badge + ' text-capitalize mb-2">' + safeText(post.type) + '</span> ' +
                        '<span class="badge bg-light text-dark text-capitalize mb-2">' + safeText(post.category) + '</span>' +
-                       '<h5 class="card-title">' + safeText(post.title) + '</h5>' +
+                       '<h3 class="h5 card-title">' + safeText(post.title) + '</h3>' +
                        '<p class="card-text">' + safeText(post.text) + '</p>' +
                        '<p class="text-muted small mb-0">By ' + safeText(post.author) + ' &middot; ' + safeText(post.date) + '</p>' +
                    '</div>' +

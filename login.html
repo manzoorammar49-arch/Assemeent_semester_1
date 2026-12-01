@@ -1,4 +1,6 @@
-
+<!DOCTYPE html>
+<!-- lang="en" tells screen readers the page is in English -->
+<html lang="en">
 <head>
      <!-- makes the page fit phone screens so the hamburger menu shows on phones (F08) -->
      <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,6 +50,9 @@
         </div>
     </nav>
 
+    <!-- main = the main content of the page (helps screen readers skip the navbar) -->
+    <main>
+
     <!-- Login Form -->
     <div class="container my-5">
 
@@ -61,12 +66,12 @@
                     <form id="loginForm">
 
                         <div class="mb-3">
-                            <label class="form-label">Email address</label>
+                            <label for="loginEmail" class="form-label">Email address</label>
                             <input type="email" id="loginEmail" class="form-control" required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Password</label>
+                            <label for="loginPassword" class="form-label">Password</label>
                             <input type="password" id="loginPassword" class="form-control" required>
                         </div>
 
@@ -92,9 +97,12 @@
 
 
     <!-- Bootstrap's script: makes the phone menu button open and close (F08) -->
+    </main>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Our own code (it goes after Bootstrap so it can use Bootstrap's pop-ups) -->
     <script src="script.js"></script>
 
 </body>
+</html>
