@@ -22,15 +22,15 @@ HomeHub is a website where people share DIY home improvement projects, tips and 
 | F13 | About and Contact pages | ✅ | `about.html`, `contact.html` |
 | F14 | Before-and-after image comparison | ✅ | `project_details.html` (slider) |
 | F15 | Cost and materials breakdown | ✅ | `project_details.html` |
-| F16 | Bookmark or save a project | ❌ Not done | – |
-| F17 | Ask a question and receive answers | ❌ Not done | – |
-| F18 | Product and tradesperson recommendations | ❌ Not done | – |
+| F16 | Bookmark or save a project | Not selected | See MVP selection and justification |
+| F17 | Ask a question and receive answers | Not selected | See MVP selection and justification |
+| F18 | Product and tradesperson recommendations | Not selected | See MVP selection and justification |
 | F19 | Accessibility and safety guidance | ✅ | `safety_guide.html` |
 | F20 | Community moderation and reporting | ✅ | `project_details.html` (report pop-up) |
-| F21 | Personalised recommendations | ❌ Not done | – |
-| F22 | AI-supported search or tagging | ❌ Not done | – |
+| F21 | Personalised recommendations | Not selected | See MVP selection and justification |
+| F22 | AI-supported search or tagging | Not selected | See MVP selection and justification |
 
-**Total: 17 of 22 features completed.**
+**Total: 17 features completed** (the PRD needs at least 16 for 70%+). The other 5 were not selected for my MVP.
 
 
 ## MVP selection and justification
@@ -670,4 +670,14 @@ I found the photos with a Google Images search. They belong to their owners and 
 
 ## AI USE ACKNOWLEDGMENT
 
-- This assignment used generative AI in the following ways for the purposes of completing the assignment: brainstorming, feedback, editing, help with code and help writing this README.
+I used generative AI (Claude by Anthropic, used through Claude Code in VS Code) (Anthropic, 2026) to:
+- **Help write and debug code.** AI helped write and fix the HTML, CSS and JavaScript. It also found and helped fix the bug where the search code stopped login working.
+- **Explain things I didn't understand**, such as `localStorage`, reading the link with `URLSearchParams`, and Bootstrap's grid and pop-ups.
+- **Draft parts of this README**, including the MVP justification, testing summary, back end and database plan, risk assessment, image credits, references and reflections.
+
+**What I did myself:**
+- I chose the project idea, the design and the features.
+- I tested every feature in the browser, filled in my test table and took all the screenshots.
+- I checked the AI's code and text, and changed anything that was wrong or didn't fit my project.
+- I made all my Git commits.
+- I made the wireframes and site map in Figma.
