@@ -121,8 +121,8 @@ You can also just double-click `index.html`, but a local server is better.
 ## Testing
 
 I tested every change by hand in the browser and recorded each test, with screenshots as evidence:
-- `Techstack_testing.xlsx`: my full test table. It has **76 tests: 53 pass, 22 fail and 1 not marked**.
-- `Techstack_assement_test_table.docx`: the same tests with **51 screenshots**.
+- `Techstack_testing.xlsx`: my full test table. It has **85 tests: 63 pass and 22 fail**. Every fail was fixed and retested until it passed.
+- `Techstack_assement_test_table.docx`: the same tests with **60 screenshots**.
 
 Each test has a number, subject, description, expectation, result, pass/fail and comments. When a test failed, I wrote down what I would change, fixed it and ran the test again until it passed. Examples:
 - Logo: tests 3–7.
@@ -142,15 +142,23 @@ Each test has a number, subject, description, expectation, result, pass/fail and
 | Links between pages | 34–37 | ✅ Pass |
 | Footer | 38–41, 49–51 | ✅ Pass after fixes |
 | Project cards and extra projects | 42–48, 60, 61, 63, 72 | ✅ Pass after fixes (images not loading at 60, fixed at 61) |
-| F09 Sign up / login | 64, 65 | ❌ Fail: the sign up page did not work |
+| F09 Sign up / login | 64, 65, 77 | ✅ Pass at 77 (the sign up page did not work at 64 and 65) |
 | F04 Filtering and sorting | 66 | ✅ Pass |
 | F01 Homepage | 67 | ✅ Pass |
 | F02 Category browsing | 68 | ✅ Pass |
 | Privacy policy | 69, 70 | ✅ Pass |
 | Same nav bar on login / sign up | 71 | ✅ Pass |
-| F05 Project details page | 73 and the F05 row after it | ✅ Pass |
-| F15 Cost and materials breakdown | F15 row | ✅ Pass |
-| F08 Responsive navigation | F08 row | ✅ Pass: the hamburger menu works in mobile view |
+| F05 Project details page | 73, 74 | ✅ Pass |
+| F15 Cost and materials breakdown | 75 | ✅ Pass |
+| F08 Responsive navigation | 76 | ✅ Pass: the hamburger menu works in mobile view |
+| F06 Share a tip | 78 | ✅ Pass, including the form not sending with an empty title |
+| F07 Photo gallery | 79 | ✅ Pass: viewer, next/previous and category buttons |
+| F10 User profile | 80 | ✅ Pass, including the "please log in" message when logged out |
+| F11 Comments | 81 | ✅ Pass |
+| F12 Ratings, likes and helpful votes | 82 | ✅ Pass: stars, like/unlike and helpful votes |
+| F14 Before and after slider | 83 | ✅ Pass |
+| F19 Safety and accessibility | 84 | ✅ Pass: page, footer link and a Stay safe box on every project |
+| F20 Report a project | 85 | ✅ Pass, including not sending without a reason |
 
 ### Error and edge cases
 
@@ -158,6 +166,8 @@ As well as normal use, I tested what happens with wrong or missing input:
 - **Contact form:** the form does not send with an empty name (25), an empty email (26), an email without "@" (27) or an empty message (28). This uses the browser's built-in form validation (`required` and `type="email"`) (MDN Web Docs, n.d.-a).
 - **Search:** a random word that matches nothing shows "result not found" instead of a project (59).
 - **Images:** when 2 project images did not load (60), I fixed the file names and retested (61).
+- **Share a tip and report:** the forms do not send with an empty title (78) or with no reason picked (85).
+- **Profile:** visiting the profile while logged out asks you to log in instead of showing an empty page (80).
 
 
 ## Known issues and limitations
@@ -500,6 +510,8 @@ Information Commissioner's Office. (n.d.). *UK GDPR guidance and resources*. Ret
 
 Instructables. (n.d.). *Instructables*. Retrieved December 1, 2026, from https://www.instructables.com/
 
+Intellectual Property Office. (2014). *Exceptions to copyright*. GOV.UK. https://www.gov.uk/guidance/exceptions-to-copyright
+
 MDN Web Docs. (n.d.-a). *Client-side form validation*. Mozilla. Retrieved December 1, 2026, from https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation
 
 MDN Web Docs. (n.d.-b). *Window: localStorage property*. Mozilla. Retrieved December 1, 2026, from https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
@@ -535,21 +547,26 @@ Stack Overflow. (2024). *2024 developer survey*. https://survey.stackoverflow.co
 W3C. (2023). *Web content accessibility guidelines (WCAG) 2.2*. https://www.w3.org/TR/WCAG22/
 
 
-## Simple Gantt / Project Timeline
+## Gantt Chart / Project Timeline
 
-![Project Gantt Chart](gantt_chart.png)
+My Gantt chart is in the Excel file **`HomeHub_Gantt_Chart.xlsx`**. Open it in Excel to see it:
+- **Gantt Chart** tab: the chart, with a bar for every task from 5 Nov to the deadline on 2 Dec.
+- **Task List** tab: every task with its start and end date, status and the Git commit it came from.
+- **Progress Summary** tab: how many tasks and features are done.
+- **Timeline Changes** tab: how my plan changed as I went.
 
-Made in FigJam. I got the brief on Thursday of Week 6 (5 Nov) and handed it in on Sunday of Week 9 (29 Nov), so the project took **25 days (about 3.5 weeks)**. Build dates come from my Git commit history.
+The dates come from my Git commit history. I got the brief on Thursday 5 Nov (Week 6) and the deadline is Wednesday 2 Dec at 12:00 (Week 10).
 
 | Week | Phase | Dates | What happened |
 |---|---|---|---|
-| Week 6 | Planning | Thu 5 – Fri 6 Nov | Got the brief, researched DIY sites, wrote the MVP list (F01–F22), chose the tech stack, set up the GitHub repo |
-| Week 6–7 | Setup and layout | 7 – 15 Nov | Logo, navbar, search bar, About and Contact pages (F13), page layout and CSS, login and sign up (F09) |
-| Week 8 | Core MVP features | 16 – 17 Nov | Filtering and sorting (F04), homepage (F01), categories (F02), project details (F05), cost breakdown (F15), responsive nav (F08) |
-| Week 8–9 | Community features | 18 – 24 Nov | Search bug fix, share a tip (F06), gallery (F07), profile (F10), comments (F11), ratings and likes (F12), before-and-after (F14), safety guide (F19), reporting (F20) |
-| Week 9 | Testing and docs | 24 – 29 Nov | Testing and fixes, README, Figma wireframes, site map and this Gantt chart |
+| Week 6 | Planning and setup | 5 – 8 Nov | Got the brief, picked my MVP from the PRD, set up the GitHub repo, made the logo |
+| Week 7 | Layout and core pages | 9 – 15 Nov | Navbar, search bar (F03), Contact and About pages (F13), layout and CSS, login and sign up (F09) |
+| Week 8 | Core MVP features | 17 Nov | Filtering and sorting (F04), homepage (F01), categories (F02), project details (F05), cost breakdown (F15), responsive nav (F08) |
+| Week 8–9 | Community features | 19 – 24 Nov | Search bug fix, share a tip (F06), gallery (F07), profile (F10), comments (F11), ratings and likes (F12), before-and-after (F14), safety guide (F19), reporting (F20) |
+| Week 9–10 | Documentation and testing | 24 Nov – 1 Dec | README, wireframes, site map, test table and screenshots, back end plan, references |
+| Week 10 | Hand in | Wed 2 Dec, 12:00 | Zip and upload to Moodle |
 
-Most features were finished by the end of Week 8. Week 9 was the reporting feature, testing and documentation.
+Most features were done by the end of Week 8. The last week went on reporting (F20), testing and documentation.
 
 
 ## Site Map (Figma)
@@ -605,21 +622,29 @@ Shows the before-and-after slider (F14), cost and materials table (F15), safety 
 
 ## Image credits
 
-All photos are used as **mock content for a student prototype only**. Names in "Shared by" (e.g. Peter Parker, Miles Morales) are made up, and no real personal information is shown.
+I found the photos with a Google Images search. They belong to their owners and are copyrighted.
 
-| File | Used for | Source |
-|---|---|---|
-| `logo.jpg` | HomeHub logo | [Add source – e.g. made by me in Canva] |
-| `garden_makeover.jpg` | Garden makeover | [Add source URL] |
-| `drywall_shelves.jpg` | Dry wall Shelves | [Add source URL] |
-| `bedroom_painting.jpg` | Painting my bedroom | [Add source URL] |
-| `kitchen_renovation.jpg` | Kitchen Renovation | [Add source URL] |
-| `laminating_floor.jpg` | Laminated floor | [Add source URL] |
-| `vegetabe_garden.jpg` | Vegetable Garden | [Add source URL] |
-| `bathroom_renovation.jpg` | Bathroom Renovation | Designthusiasm (watermark on photo) – [add exact URL] |
-| `painting_fence.jpg` | Painting the Fence | [Add source URL] |
-| `building_ikea.jpg` | Building IKEA Shelves | [Add source URL] |
-| Before/after photos (F14) | Vegetable Garden slider | [Add source URL] |
+| File | Used for | Source | Free or copyrighted? |
+|---|---|---|---|
+| `logo.jpg` | HomeHub logo | Google Images search | Copyrighted |
+| `garden_makeover.jpg` | Garden makeover | Google Images search | Copyrighted |
+| `drywall_shelves.jpg` | Dry wall Shelves | Google Images search | Copyrighted |
+| `bedroom_painting.jpg` | Painting my bedroom | Google Images search | Copyrighted |
+| `kitchen_renovation.jpg` | Kitchen Renovation | Google Images search | Copyrighted |
+| `laminating_floor.jpg` | Laminated floor | Google Images search | Copyrighted |
+| `vegetabe_garden.jpg` | Vegetable Garden | Google Images search | Copyrighted |
+| `bathroom_renovation.jpg` | Bathroom Renovation | Google Images search, from Designthusiasm (watermark on the photo) | Copyrighted |
+| `painting_fence.jpg` | Painting the Fence | Google Images search | Copyrighted |
+| `building_ikea.jpg` | Building IKEA Shelves | Google Images search | Copyrighted |
+| Before/after photos (F14) | Vegetable Garden slider | Google Images search | Copyrighted |
+
+**Why this is okay for now:**
+- HomeHub is a student prototype for this assessment. It is **not a live website** and makes no money.
+- The photos are only mock content to show how the site would look.
+- UK copyright law allows limited use of other people's work for private study and for illustration for instruction (Intellectual Property Office, 2014).
+- Names in "Shared by" (e.g. Peter Parker, Miles Morales) are made up, and no real personal information is shown.
+
+**Before going live:** I would swap these for my own photos, or free-to-use photos (for example from Unsplash or Pexels), and give each one a proper credit. Real users would also have to confirm they own any photos they upload.
 
 
 ## AI USE ACKNOWLEDGMENT
