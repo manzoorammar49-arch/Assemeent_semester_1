@@ -121,8 +121,8 @@ You can also just double-click `index.html`, but a local server is better.
 ## Testing
 
 I tested every change by hand in the browser and recorded each test, with screenshots as evidence:
-- `Techstack_testing.xlsx`: my full test table. It has **85 tests: 63 pass and 22 fail**. Every fail was fixed and retested until it passed.
-- `Techstack_assement_test_table.docx`: the same tests with **60 screenshots**.
+- `Techstack_testing.xlsx`: my full test table. It has **87 tests: 64 pass and 23 fail**. Every fail was fixed and retested until it passed.
+- `Techstack_assement_test_table.docx`: the same tests with **62 screenshots**.
 
 Each test has a number, subject, description, expectation, result, pass/fail and comments. When a test failed, I wrote down what I would change, fixed it and ran the test again until it passed. Examples:
 - Logo: tests 3–7.
@@ -150,7 +150,7 @@ Each test has a number, subject, description, expectation, result, pass/fail and
 | Same nav bar on login / sign up | 71 | ✅ Pass |
 | F05 Project details page | 73, 74 | ✅ Pass |
 | F15 Cost and materials breakdown | 75 | ✅ Pass |
-| F08 Responsive navigation | 76 | ✅ Pass: the hamburger menu works in mobile view |
+| F08 Responsive navigation | 76, 86, 87 | ✅ Pass at 87: on a phone the hamburger did not show at first (86) because the pages had no viewport tag. I added it to all 12 pages and it works |
 | F06 Share a tip | 78 | ✅ Pass, including the form not sending with an empty title |
 | F07 Photo gallery | 79 | ✅ Pass: viewer, next/previous and category buttons |
 | F10 User profile | 80 | ✅ Pass, including the "please log in" message when logged out |
